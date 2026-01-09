@@ -308,7 +308,8 @@ defmodule Sourceror do
 
   defp indent(text, indent_str, indent) when indent > 0 do
     indentation = String.duplicate(indent_str, indent)
-    indentation <> String.replace(text, ~r/\r\n|\r|\n/, &(&1 <> indentation))
+    [indentation, String.replace(text, ["\n", "\r", "\n\r"], & [&1, indentation])]
+    |> IO.iodata_to_binary()
   end
 
   defp splice(text, quoted, :splicing) when is_list(quoted) do

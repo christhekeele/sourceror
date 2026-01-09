@@ -1,4 +1,4 @@
-run_name = System.get_env("RUN_NAME", "to_string")
+run_name = System.get_env("BENCH_RUN_NAME", "to_string")
 
 read_code =
   fn name ->
@@ -36,7 +36,7 @@ Benchee.run(
   time: 5,
   memory_time: 2,
   formatters: [
-    {Benchee.Formatters.HTML, file: "outputs/#{run_name}/results.html"},
+    {Benchee.Formatters.HTML, file: Path.join([__DIR__, "outputs", run_name, "results.html"])},
     Benchee.Formatters.Console
   ]
 )

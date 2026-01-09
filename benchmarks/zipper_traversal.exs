@@ -1,3 +1,5 @@
+run_name = System.get_env("BENCH_RUN_NAME", "zipper_traversal")
+
 read_code =
   fn name ->
     path =
@@ -35,7 +37,7 @@ Benchee.run(
   time: 5,
   memory_time: 2,
   formatters: [
-    Benchee.Formatters.HTML,
+    {Benchee.Formatters.HTML, file: Path.join([__DIR__, "outputs", run_name, "results.html"])},
     Benchee.Formatters.Console
   ]
 )
