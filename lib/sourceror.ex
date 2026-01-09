@@ -307,11 +307,8 @@ defmodule Sourceror do
   defp indent(text, _indent_str, 0), do: text
 
   defp indent(text, indent_str, indent) when indent > 0 do
-    text
-    |> String.split("\n")
-    |> Enum.map_join("\n", fn line ->
-      String.duplicate(indent_str, indent) <> line
-    end)
+    indentation = String.duplicate(indent_str, indent)
+    indentation <> String.replace(text, ~r/\r\n|\r|\n/, &(&1 <> indentation))
   end
 
   defp splice(text, quoted, :splicing) when is_list(quoted) do
